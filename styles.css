@@ -55,6 +55,10 @@ button {
   flex-direction: column;
 }
 
+.app-header.compact {
+  min-height: 74vh;
+}
+
 .topbar {
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
@@ -241,7 +245,7 @@ button {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
@@ -328,6 +332,16 @@ button {
   background-size: 34px 34px;
 }
 
+.naver-map {
+  background:
+    radial-gradient(circle at 58% 38%, rgba(29, 122, 107, 0.16), transparent 18%),
+    radial-gradient(circle at 34% 70%, rgba(215, 125, 49, 0.14), transparent 18%),
+    linear-gradient(90deg, rgba(29, 122, 107, 0.12) 1px, transparent 1px),
+    linear-gradient(rgba(29, 122, 107, 0.12) 1px, transparent 1px),
+    var(--soft);
+  background-size: auto, auto, 34px 34px, 34px 34px, auto;
+}
+
 .pin {
   position: absolute;
   width: 26px;
@@ -337,6 +351,38 @@ button {
   background: var(--warm);
   box-shadow: var(--shadow);
   z-index: 2;
+}
+
+.active-pin {
+  transform: translate(-50%, -50%);
+  border: 5px solid var(--surface);
+  background: var(--accent);
+  transition: left 180ms ease, top 180ms ease;
+}
+
+.active-pin::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border: 2px solid rgba(29, 122, 107, 0.28);
+  border-radius: 50%;
+}
+
+.map-grid-label {
+  position: absolute;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.map-grid-label.north {
+  left: 50%;
+  top: 10px;
+}
+
+.map-grid-label.east {
+  right: 12px;
+  top: 50%;
 }
 
 .pin-a {
@@ -369,6 +415,24 @@ button {
   margin: 0 0 10px;
 }
 
+.selected-place {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--bg);
+}
+
+.selected-place h3 {
+  margin: 0 0 6px;
+}
+
+.selected-place p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .tips ul {
   margin: 0;
   padding-left: 20px;
@@ -387,6 +451,13 @@ button {
   border-radius: 8px;
   background: var(--surface);
   overflow: hidden;
+  transition: border-color 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.card.selected {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .card img {
@@ -420,6 +491,13 @@ button {
   line-height: 1.65;
 }
 
+.address {
+  margin: -4px 0 14px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -441,6 +519,32 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.map-link {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0 14px;
+  text-decoration: none;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.map-link.wide {
+  width: 100%;
 }
 
 .rating {

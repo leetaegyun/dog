@@ -1,197 +1,196 @@
 const data = {
-  places: [
+  cafes: [
     {
-      id: "cafe-01",
+      id: "cafe-seoul-01",
       type: "카페",
-      name: "바크브루 성수",
+      name: "서울 애견동반 카페",
       region: "서울",
+      address: "서울 성동구 성수동 일대",
       size: ["소형견", "중형견"],
       parking: true,
       indoor: true,
-      rating: 4.8,
-      description: "넓은 실내 좌석과 반려견 전용 물그릇을 제공하는 브런치 카페입니다.",
-      tags: ["실내동반", "포토존", "주차"],
+      rating: 4.7,
+      description: "성수, 서울숲 주변 애견동반 카페를 네이버지도 검색으로 확인할 수 있습니다.",
+      tags: ["네이버지도", "실내동반", "성수"],
       image: "https://images.unsplash.com/photo-1529472119196-cb724127a98e?auto=format&fit=crop&w=900&q=80",
+      mapX: 58,
+      mapY: 38,
+      naverQuery: "서울 성수 애견동반 카페",
     },
     {
-      id: "cafe-02",
+      id: "cafe-gyeonggi-01",
       type: "카페",
-      name: "테라스멍 제주",
-      region: "제주",
+      name: "경기 애견운동장 카페",
+      region: "경기",
+      address: "경기 남양주·가평 일대",
       size: ["소형견", "중형견", "대형견"],
       parking: true,
       indoor: false,
-      rating: 4.7,
-      description: "잔디 테라스가 넓어 대형견도 여유롭게 머무를 수 있는 오션뷰 카페입니다.",
-      tags: ["대형견", "야외운동장", "오션뷰"],
-      image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+      rating: 4.6,
+      description: "대형견과 야외 운동장을 찾는 보호자에게 맞는 카페 검색 묶음입니다.",
+      tags: ["대형견", "야외운동장", "주차"],
+      image: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80",
+      mapX: 46,
+      mapY: 52,
+      naverQuery: "경기 애견운동장 카페",
     },
     {
-      id: "cafe-03",
+      id: "cafe-jeju-01",
       type: "카페",
-      name: "해피테일 남양주",
-      region: "경기",
+      name: "제주 애견동반 오션뷰 카페",
+      region: "제주",
+      address: "제주 애월·서귀포 일대",
+      size: ["소형견", "중형견", "대형견"],
+      parking: true,
+      indoor: false,
+      rating: 4.8,
+      description: "해안도로와 가까운 반려견 동반 가능 카페를 빠르게 찾아볼 수 있습니다.",
+      tags: ["오션뷰", "대형견", "테라스"],
+      image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+      mapX: 34,
+      mapY: 70,
+      naverQuery: "제주 애견동반 오션뷰 카페",
+    },
+    {
+      id: "cafe-busan-01",
+      type: "카페",
+      name: "부산 애견동반 카페",
+      region: "부산",
+      address: "부산 해운대·광안리 일대",
+      size: ["소형견", "중형견"],
+      parking: false,
+      indoor: true,
+      rating: 4.5,
+      description: "해변 산책 후 들르기 좋은 실내 동반 카페 검색 결과로 이어집니다.",
+      tags: ["해운대", "광안리", "실내동반"],
+      image: "https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=900&q=80",
+      mapX: 69,
+      mapY: 64,
+      naverQuery: "부산 애견동반 카페",
+    },
+  ],
+  hotels: [
+    {
+      id: "hotel-seoul-01",
+      type: "호텔",
+      name: "서울 반려견 동반 호텔",
+      region: "서울",
+      address: "서울 강남·용산·중구 일대",
       size: ["소형견", "중형견"],
       parking: true,
       indoor: true,
       rating: 4.6,
-      description: "반려견 동반석과 일반석이 분리되어 조용히 쉬기 좋은 베이커리 카페입니다.",
-      tags: ["베이커리", "분리좌석", "주차"],
-      image: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80",
+      description: "도심 접근성과 반려견 객실 정책을 함께 확인하기 좋은 네이버지도 검색입니다.",
+      tags: ["호텔", "도심", "주차"],
+      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+      mapX: 57,
+      mapY: 42,
+      naverQuery: "서울 반려견 동반 호텔",
     },
     {
-      id: "cafe-04",
-      type: "카페",
-      name: "포레스트 퍼피",
-      region: "강원",
-      size: ["소형견", "중형견", "대형견"],
-      parking: false,
-      indoor: true,
-      rating: 4.5,
-      description: "숲 산책로와 연결된 조용한 카페로, 실내 매너존을 함께 운영합니다.",
-      tags: ["숲길", "실내동반", "산책"],
-      image: "https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=900&q=80",
-    },
-  ],
-  stays: [
-    {
-      id: "stay-01",
-      type: "펜션",
-      name: "멍스테이 가평",
-      region: "경기",
-      size: ["소형견", "중형견", "대형견"],
-      parking: true,
-      indoor: true,
-      rating: 4.9,
-      description: "독채 객실, 개별 마당, 셀프 목욕실을 갖춘 가족형 반려견 펜션입니다.",
-      tags: ["독채", "개별마당", "목욕실"],
-      image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-      id: "stay-02",
+      id: "hotel-gangwon-01",
       type: "호텔",
-      name: "포우텔 부산",
-      region: "부산",
-      size: ["소형견", "중형견"],
+      name: "강원 애견동반 숙소",
+      region: "강원",
+      address: "강원 강릉·속초 일대",
+      size: ["소형견", "중형견", "대형견"],
       parking: true,
       indoor: true,
       rating: 4.7,
-      description: "반려견 전용 침대와 룸서비스 메뉴가 있는 도심형 펫 프렌들리 호텔입니다.",
-      tags: ["도심", "룸서비스", "전용침대"],
-      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+      description: "해변 산책과 숙박을 같이 고려할 때 쓰기 좋은 호텔·펜션 검색입니다.",
+      tags: ["강릉", "속초", "대형견"],
+      image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",
+      mapX: 75,
+      mapY: 34,
+      naverQuery: "강원 애견동반 호텔 펜션",
     },
     {
-      id: "stay-03",
-      type: "펜션",
-      name: "제주 꼬리별장",
+      id: "hotel-jeju-01",
+      type: "호텔",
+      name: "제주 반려견 동반 호텔",
       region: "제주",
+      address: "제주 전역",
       size: ["소형견", "중형견", "대형견"],
       parking: true,
       indoor: true,
       rating: 4.8,
-      description: "오름 근처 산책 코스와 울타리 마당을 갖춘 2박 추천 숙소입니다.",
-      tags: ["울타리마당", "오름산책", "대형견"],
+      description: "제주 여행에서 반려견 입실 가능 객실과 주변 산책지를 함께 찾는 검색입니다.",
+      tags: ["제주", "호텔", "여행"],
       image: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
+      mapX: 35,
+      mapY: 76,
+      naverQuery: "제주 반려견 동반 호텔",
     },
   ],
-  community: [
+  snacks: [
     {
-      id: "post-01",
-      type: "후기",
-      name: "서울 실내 동반 카페 3곳 비교",
+      id: "snack-online-01",
+      type: "간식",
+      name: "반려견 수제간식 매장",
+      region: "전국",
+      address: "전국 펫푸드 매장",
+      size: ["소형견", "중형견", "대형견"],
+      parking: false,
+      indoor: false,
+      rating: 4.6,
+      description: "근처 수제간식 매장을 네이버지도 검색으로 찾아볼 수 있습니다.",
+      tags: ["수제간식", "펫푸드", "네이버지도"],
+      image: "https://images.unsplash.com/photo-1601758177266-bc599de87707?auto=format&fit=crop&w=900&q=80",
+      mapX: 50,
+      mapY: 50,
+      naverQuery: "근처 반려견 수제간식 매장",
+    },
+    {
+      id: "snack-seoul-01",
+      type: "사료",
+      name: "서울 펫푸드 편집샵",
       region: "서울",
+      address: "서울 마포·강남 일대",
       size: ["소형견", "중형견"],
       parking: false,
       indoor: true,
-      rating: 4.6,
-      description: "좌석 간격, 짖음 민감도, 유모차 이동 편의성을 기준으로 비교한 후기입니다.",
-      tags: ["후기", "서울", "실내"],
-      image: "https://images.unsplash.com/photo-1601758064132-0d0635a6a99d?auto=format&fit=crop&w=900&q=80",
+      rating: 4.5,
+      description: "저알러지 사료, 동결건조 간식, 덴탈 간식을 비교하기 좋은 매장 검색입니다.",
+      tags: ["사료", "저알러지", "편집샵"],
+      image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=80",
+      mapX: 55,
+      mapY: 44,
+      naverQuery: "서울 펫푸드 편집샵 강아지 간식",
     },
     {
-      id: "post-02",
-      type: "질문",
-      name: "대형견 가능한 제주 숙소 추천받아요",
-      region: "제주",
-      size: ["대형견"],
+      id: "snack-busan-01",
+      type: "간식",
+      name: "부산 강아지 간식 매장",
+      region: "부산",
+      address: "부산 해운대·수영 일대",
+      size: ["소형견", "중형견", "대형견"],
       parking: true,
       indoor: true,
       rating: 4.4,
-      description: "리트리버와 3박 여행 예정입니다. 울타리 있는 숙소 위주로 찾고 있어요.",
-      tags: ["질문", "대형견", "숙소"],
-      image: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-      id: "post-03",
-      type: "모임",
-      name: "한강 산책 번개 모집",
-      region: "서울",
-      size: ["소형견", "중형견"],
-      parking: true,
-      indoor: false,
-      rating: 4.5,
-      description: "토요일 오전 여의도에서 산책하고 근처 동반 카페로 이동할 예정입니다.",
-      tags: ["모임", "산책", "카페"],
-      image: "https://images.unsplash.com/photo-1601758123927-1967ff779c24?auto=format&fit=crop&w=900&q=80",
-    },
-  ],
-  products: [
-    {
-      id: "product-01",
-      type: "사료",
-      name: "그레인프리 연어 레시피",
-      region: "전국",
-      size: ["소형견", "중형견"],
-      parking: false,
-      indoor: false,
-      rating: 4.8,
-      description: "피부가 민감한 반려견을 위한 단일 단백질 기반 건식 사료입니다.",
-      tags: ["저알러지", "연어", "그레인프리"],
-      image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-      id: "product-02",
-      type: "간식",
-      name: "동결건조 닭가슴살 큐브",
-      region: "전국",
-      size: ["소형견", "중형견", "대형견"],
-      parking: false,
-      indoor: false,
-      rating: 4.7,
-      description: "훈련 보상용으로 나누기 쉬운 저지방 고단백 간식입니다.",
-      tags: ["훈련", "고단백", "저지방"],
-      image: "https://images.unsplash.com/photo-1601758177266-bc599de87707?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-      id: "product-03",
-      type: "간식",
-      name: "덴탈케어 야채 스틱",
-      region: "전국",
-      size: ["소형견"],
-      parking: false,
-      indoor: false,
-      rating: 4.5,
-      description: "작은 입 크기에 맞춘 치석 관리용 식물성 간식입니다.",
-      tags: ["덴탈", "소형견", "식물성"],
+      description: "산책 코스 주변에서 들를 수 있는 강아지 간식 매장 검색입니다.",
+      tags: ["부산", "간식", "주차"],
       image: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=900&q=80",
+      mapX: 70,
+      mapY: 65,
+      naverQuery: "부산 강아지 간식 매장",
     },
   ],
 };
 
 const viewMeta = {
-  places: ["장소 찾기", "애견동반 카페 추천"],
-  stays: ["숙소 찾기", "동반가능 펜션·호텔"],
-  community: ["커뮤니티", "반려견 보호자 이야기"],
-  products: ["쇼핑 찾기", "사료·간식 추천"],
+  cafes: ["카페 찾기", "네이버지도 기반 애견동반 카페"],
+  hotels: ["호텔 찾기", "네이버지도 기반 반려견 동반 호텔"],
+  snacks: ["간식 찾기", "네이버지도 기반 간식·사료 매장"],
 };
 
 const state = {
-  view: "places",
+  view: "cafes",
   query: "",
   region: "all",
   size: "all",
   parking: false,
   indoor: false,
+  selectedId: "cafe-seoul-01",
   saved: JSON.parse(localStorage.getItem("mungplace:saved") || "[]"),
 };
 
@@ -207,6 +206,8 @@ const els = {
   resultTitle: document.querySelector("#resultTitle"),
   viewLabel: document.querySelector("#viewLabel"),
   activeRegion: document.querySelector("#activeRegion"),
+  selectedPlace: document.querySelector("#selectedPlace"),
+  selectedPin: document.querySelector("#selectedPin"),
   savedDialog: document.querySelector("#savedDialog"),
   savedList: document.querySelector("#savedList"),
   openSaved: document.querySelector("#openSaved"),
@@ -216,6 +217,10 @@ const els = {
 
 function allItems() {
   return Object.values(data).flat();
+}
+
+function naverMapUrl(item) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(item.naverQuery)}`;
 }
 
 function setupRegions() {
@@ -229,7 +234,7 @@ function setupRegions() {
 }
 
 function matchesItem(item) {
-  const haystack = [item.name, item.type, item.region, item.description, ...item.tags, ...item.size].join(" ").toLowerCase();
+  const haystack = [item.name, item.type, item.region, item.address, item.description, ...item.tags, ...item.size].join(" ").toLowerCase();
   const queryOk = !state.query || haystack.includes(state.query.toLowerCase());
   const regionOk = state.region === "all" || item.region === state.region || item.region === "전국";
   const sizeOk = state.size === "all" || item.size.includes(state.size);
@@ -242,6 +247,10 @@ function getCurrentItems() {
   return data[state.view].filter(matchesItem);
 }
 
+function getSelectedItem(items = getCurrentItems()) {
+  return items.find((item) => item.id === state.selectedId) || items[0] || data[state.view][0];
+}
+
 function saveItem(id) {
   const item = allItems().find((entry) => entry.id === id);
   if (!item) return;
@@ -251,10 +260,16 @@ function saveItem(id) {
   render();
 }
 
+function selectItem(id) {
+  state.selectedId = id;
+  render();
+}
+
 function renderCard(item) {
   const isSaved = state.saved.some((entry) => entry.id === item.id);
+  const selected = state.selectedId === item.id ? " selected" : "";
   return `
-    <article class="card">
+    <article class="card${selected}" data-card="${item.id}">
       <img src="${item.image}" alt="${item.name}">
       <div class="card-body">
         <div class="card-kicker">
@@ -263,13 +278,31 @@ function renderCard(item) {
         </div>
         <h3>${item.name}</h3>
         <p>${item.description}</p>
+        <div class="address">${item.address}</div>
         <div class="tags">${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
         <div class="card-foot">
           <span class="rating">★ ${item.rating.toFixed(1)}</span>
-          <button class="save-button" type="button" data-save="${item.id}">${isSaved ? "저장됨" : "저장"}</button>
+          <div class="card-actions">
+            <a class="map-link" href="${naverMapUrl(item)}" target="_blank" rel="noreferrer">네이버지도</a>
+            <button class="save-button" type="button" data-save="${item.id}">${isSaved ? "저장됨" : "저장"}</button>
+          </div>
         </div>
       </div>
     </article>
+  `;
+}
+
+function renderMap(item) {
+  if (!item) return;
+  els.activeRegion.textContent = item.region;
+  els.selectedPin.style.left = `${item.mapX}%`;
+  els.selectedPin.style.top = `${item.mapY}%`;
+  els.selectedPin.setAttribute("aria-label", `${item.name} 지도 핀`);
+  els.selectedPlace.innerHTML = `
+    <p class="eyebrow">선택한 위치</p>
+    <h3>${item.name}</h3>
+    <p>${item.address}</p>
+    <a class="map-link wide" href="${naverMapUrl(item)}" target="_blank" rel="noreferrer">네이버지도에서 보기</a>
   `;
 }
 
@@ -286,20 +319,22 @@ function renderSaved() {
 function render() {
   const items = getCurrentItems();
   const [label, title] = viewMeta[state.view];
+  const selected = getSelectedItem(items);
+  state.selectedId = selected?.id;
   els.viewLabel.textContent = label;
   els.resultTitle.textContent = title;
   els.resultCount.textContent = `${items.length}개`;
-  els.activeRegion.textContent = state.region === "all" ? "전체" : state.region;
   els.results.innerHTML = items.length
     ? items.map(renderCard).join("")
     : `<div class="empty-state">조건에 맞는 항목이 없습니다.<br>검색어나 필터를 조금 넓혀보세요.</div>`;
+  renderMap(selected);
   renderSaved();
 }
 
 function setupCounts() {
-  document.querySelector("#placeCount").textContent = data.places.length + data.stays.length;
-  document.querySelector("#communityCount").textContent = data.community.length;
-  document.querySelector("#productCount").textContent = data.products.length;
+  document.querySelector("#cafeCount").textContent = data.cafes.length;
+  document.querySelector("#hotelCount").textContent = data.hotels.length;
+  document.querySelector("#snackCount").textContent = data.snacks.length;
 }
 
 function bindEvents() {
@@ -310,6 +345,7 @@ function bindEvents() {
         entry.setAttribute("aria-selected", entry === tab ? "true" : "false");
       });
       state.view = tab.dataset.view;
+      state.selectedId = data[state.view][0]?.id;
       render();
     });
   });
@@ -346,8 +382,14 @@ function bindEvents() {
   });
 
   els.results.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-save]");
-    if (button) saveItem(button.dataset.save);
+    const saveButton = event.target.closest("[data-save]");
+    if (saveButton) {
+      saveItem(saveButton.dataset.save);
+      return;
+    }
+    if (event.target.closest("a")) return;
+    const card = event.target.closest("[data-card]");
+    if (card) selectItem(card.dataset.card);
   });
 
   els.openSaved.addEventListener("click", () => els.savedDialog.showModal());

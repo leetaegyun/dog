@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>멍플레이스 | 반려견 동반 장소 찾기</title>
+    <title>멍플레이스 | 반려견 동반 지도 검색</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="app-header">
+    <header class="app-header compact">
       <nav class="topbar" aria-label="주요 메뉴">
         <a class="brand" href="#home" aria-label="멍플레이스 홈">
           <span class="brand-mark">M</span>
@@ -20,13 +20,13 @@
       </nav>
       <section class="hero" id="home">
         <div class="hero-copy">
-          <p class="eyebrow">Pet-friendly local guide</p>
-          <h1>반려견과 함께 갈 수 있는 장소와 먹거리를 한 번에 찾으세요.</h1>
-          <p class="hero-text">카페, 펜션, 호텔, 커뮤니티, 사료와 간식 추천을 지역과 조건으로 빠르게 좁혀볼 수 있는 반려동물 생활 앱입니다.</p>
+          <p class="eyebrow">Naver Map linked pet guide</p>
+          <h1>카페, 호텔, 간식을 지도에서 바로 비교하세요.</h1>
+          <p class="hero-text">네이버지도 검색으로 이어지는 반려견 동반 장소와 펫푸드 매장을 탭별로 정리했습니다. 카드를 클릭하면 왼쪽 지도에 위치가 표시됩니다.</p>
           <form class="search-panel" id="searchForm">
             <label for="searchInput">통합 검색</label>
             <div class="search-row">
-              <input id="searchInput" name="search" type="search" placeholder="예: 서울 카페, 제주 펜션, 저알러지 간식" autocomplete="off" />
+              <input id="searchInput" name="search" type="search" placeholder="예: 서울 카페, 부산 호텔, 간식" autocomplete="off" />
               <button type="submit">검색</button>
             </div>
           </form>
@@ -40,25 +40,24 @@
     <main>
       <section class="quick-stats" aria-label="서비스 요약">
         <div>
-          <strong id="placeCount">0</strong>
-          <span>동반 장소</span>
+          <strong id="cafeCount">0</strong>
+          <span>카페</span>
         </div>
         <div>
-          <strong id="communityCount">0</strong>
-          <span>커뮤니티 글</span>
+          <strong id="hotelCount">0</strong>
+          <span>호텔</span>
         </div>
         <div>
-          <strong id="productCount">0</strong>
-          <span>사료·간식</span>
+          <strong id="snackCount">0</strong>
+          <span>간식·사료</span>
         </div>
       </section>
 
       <section class="control-band" aria-label="검색 조건">
         <div class="tabs" role="tablist" aria-label="콘텐츠 유형">
-          <button class="tab active" type="button" data-view="places" role="tab" aria-selected="true">장소</button>
-          <button class="tab" type="button" data-view="stays" role="tab" aria-selected="false">펜션·호텔</button>
-          <button class="tab" type="button" data-view="community" role="tab" aria-selected="false">커뮤니티</button>
-          <button class="tab" type="button" data-view="products" role="tab" aria-selected="false">사료·간식</button>
+          <button class="tab active" type="button" data-view="cafes" role="tab" aria-selected="true">카페</button>
+          <button class="tab" type="button" data-view="hotels" role="tab" aria-selected="false">호텔</button>
+          <button class="tab" type="button" data-view="snacks" role="tab" aria-selected="false">간식</button>
         </div>
 
         <div class="filters" id="filters">
@@ -89,23 +88,23 @@
       </section>
 
       <section class="content-layout">
-        <aside class="map-panel" aria-label="추천 경로">
+        <aside class="map-panel" aria-label="지도 위치">
           <div class="map-head">
-            <h2>추천 동선</h2>
-            <span id="activeRegion">전체</span>
+            <h2>지도 위치</h2>
+            <span id="activeRegion">서울</span>
           </div>
-          <div class="route-map" aria-hidden="true">
-            <span class="pin pin-a"></span>
-            <span class="pin pin-b"></span>
-            <span class="pin pin-c"></span>
-            <span class="route-line"></span>
+          <div class="route-map naver-map" id="mapPreview" aria-label="선택한 장소 지도">
+            <span class="map-grid-label north">N</span>
+            <span class="map-grid-label east">E</span>
+            <button class="pin active-pin" id="selectedPin" type="button" aria-label="선택한 장소 핀"></button>
           </div>
+          <div class="selected-place" id="selectedPlace"></div>
           <div class="tips">
-            <h3>방문 전 체크</h3>
+            <h3>네이버지도 연동</h3>
             <ul>
-              <li>입장 가능한 견종과 무게 제한 확인</li>
-              <li>리드줄, 매너벨트, 예방접종 증빙 준비</li>
-              <li>숙소는 반려견 추가 요금과 객실 타입 확인</li>
+              <li>장소 카드를 누르면 지도 핀이 이동합니다.</li>
+              <li>네이버지도 버튼을 누르면 해당 검색 결과로 이동합니다.</li>
+              <li>실시간 업체 DB 연동은 네이버 클라우드 지도 API 키가 필요합니다.</li>
             </ul>
           </div>
         </aside>
@@ -113,8 +112,8 @@
         <section class="results-section" aria-live="polite">
           <div class="section-title">
             <div>
-              <p class="eyebrow" id="viewLabel">장소 찾기</p>
-              <h2 id="resultTitle">애견동반 카페 추천</h2>
+              <p class="eyebrow" id="viewLabel">카페 찾기</p>
+              <h2 id="resultTitle">네이버지도 기반 애견동반 카페</h2>
             </div>
             <span id="resultCount">0개</span>
           </div>
