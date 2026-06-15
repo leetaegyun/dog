@@ -21,8 +21,8 @@
       <section class="hero" id="home">
         <div class="hero-copy">
           <p class="eyebrow">Naver Map linked pet guide</p>
-          <h1>카페, 호텔, 간식을 지도에서 바로 비교하세요.</h1>
-          <p class="hero-text">네이버지도 검색으로 이어지는 반려견 동반 장소와 펫푸드 매장을 탭별로 정리했습니다. 카드를 클릭하면 왼쪽 지도에 위치가 표시됩니다.</p>
+          <h1>카페, 호텔, 간식을 실제 지도에서 비교하세요.</h1>
+          <p class="hero-text">네이버 지도 SDK를 연결했습니다. 카드를 클릭하면 실제 지도 위 마커가 선택한 장소의 좌표로 이동합니다.</p>
           <form class="search-panel" id="searchForm">
             <label for="searchInput">통합 검색</label>
             <div class="search-row">
@@ -88,23 +88,21 @@
       </section>
 
       <section class="content-layout">
-        <aside class="map-panel" aria-label="지도 위치">
+        <aside class="map-panel" aria-label="네이버 지도">
           <div class="map-head">
-            <h2>지도 위치</h2>
+            <h2>네이버 지도</h2>
             <span id="activeRegion">서울</span>
           </div>
-          <div class="route-map naver-map" id="mapPreview" aria-label="선택한 장소 지도">
-            <span class="map-grid-label north">N</span>
-            <span class="map-grid-label east">E</span>
-            <button class="pin active-pin" id="selectedPin" type="button" aria-label="선택한 장소 핀"></button>
+          <div class="route-map real-map" id="mapPreview" aria-label="선택한 장소 지도">
+            <div class="map-loading">네이버 지도 로딩 중</div>
           </div>
           <div class="selected-place" id="selectedPlace"></div>
           <div class="tips">
-            <h3>네이버지도 연동</h3>
+            <h3>지도 정확도</h3>
             <ul>
-              <li>장소 카드를 누르면 지도 핀이 이동합니다.</li>
-              <li>네이버지도 버튼을 누르면 해당 검색 결과로 이동합니다.</li>
-              <li>실시간 업체 DB 연동은 네이버 클라우드 지도 API 키가 필요합니다.</li>
+              <li>현재 마커는 앱 데이터에 저장한 좌표 기준으로 표시됩니다.</li>
+              <li>네이버지도 버튼은 해당 검색 결과로 이동합니다.</li>
+              <li>실제 업체 목록 자동 수집은 별도 검색 API 또는 업체 DB가 필요합니다.</li>
             </ul>
           </div>
         </aside>
@@ -130,6 +128,7 @@
       <div id="savedList" class="saved-list"></div>
     </dialog>
 
+    <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=o56xeiuk73"></script>
     <script src="./app.js"></script>
   </body>
 </html>
