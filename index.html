@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>멍플레이스 | 반려견 동반 장소 찾기</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <nav class="topbar" aria-label="주요 메뉴">
+        <a class="brand" href="#home" aria-label="멍플레이스 홈">
+          <span class="brand-mark">M</span>
+          <span>멍플레이스</span>
+        </a>
+        <div class="nav-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환">◐</button>
+          <button class="primary-action" id="openSaved" type="button">저장 목록</button>
+        </div>
+      </nav>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Pet-friendly local guide</p>
+          <h1>반려견과 함께 갈 수 있는 장소와 먹거리를 한 번에 찾으세요.</h1>
+          <p class="hero-text">카페, 펜션, 호텔, 커뮤니티, 사료와 간식 추천을 지역과 조건으로 빠르게 좁혀볼 수 있는 반려동물 생활 앱입니다.</p>
+          <form class="search-panel" id="searchForm">
+            <label for="searchInput">통합 검색</label>
+            <div class="search-row">
+              <input id="searchInput" name="search" type="search" placeholder="예: 서울 카페, 제주 펜션, 저알러지 간식" autocomplete="off" />
+              <button type="submit">검색</button>
+            </div>
+          </form>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80" alt="" />
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="quick-stats" aria-label="서비스 요약">
+        <div>
+          <strong id="placeCount">0</strong>
+          <span>동반 장소</span>
+        </div>
+        <div>
+          <strong id="communityCount">0</strong>
+          <span>커뮤니티 글</span>
+        </div>
+        <div>
+          <strong id="productCount">0</strong>
+          <span>사료·간식</span>
+        </div>
+      </section>
+
+      <section class="control-band" aria-label="검색 조건">
+        <div class="tabs" role="tablist" aria-label="콘텐츠 유형">
+          <button class="tab active" type="button" data-view="places" role="tab" aria-selected="true">장소</button>
+          <button class="tab" type="button" data-view="stays" role="tab" aria-selected="false">펜션·호텔</button>
+          <button class="tab" type="button" data-view="community" role="tab" aria-selected="false">커뮤니티</button>
+          <button class="tab" type="button" data-view="products" role="tab" aria-selected="false">사료·간식</button>
+        </div>
+
+        <div class="filters" id="filters">
+          <label>
+            지역
+            <select id="regionFilter">
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <label>
+            크기
+            <select id="sizeFilter">
+              <option value="all">전체</option>
+              <option value="소형견">소형견</option>
+              <option value="중형견">중형견</option>
+              <option value="대형견">대형견</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input id="parkingFilter" type="checkbox" />
+            주차 가능
+          </label>
+          <label class="toggle">
+            <input id="indoorFilter" type="checkbox" />
+            실내 동반
+          </label>
+        </div>
+      </section>
+
+      <section class="content-layout">
+        <aside class="map-panel" aria-label="추천 경로">
+          <div class="map-head">
+            <h2>추천 동선</h2>
+            <span id="activeRegion">전체</span>
+          </div>
+          <div class="route-map" aria-hidden="true">
+            <span class="pin pin-a"></span>
+            <span class="pin pin-b"></span>
+            <span class="pin pin-c"></span>
+            <span class="route-line"></span>
+          </div>
+          <div class="tips">
+            <h3>방문 전 체크</h3>
+            <ul>
+              <li>입장 가능한 견종과 무게 제한 확인</li>
+              <li>리드줄, 매너벨트, 예방접종 증빙 준비</li>
+              <li>숙소는 반려견 추가 요금과 객실 타입 확인</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="results-section" aria-live="polite">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow" id="viewLabel">장소 찾기</p>
+              <h2 id="resultTitle">애견동반 카페 추천</h2>
+            </div>
+            <span id="resultCount">0개</span>
+          </div>
+          <div class="cards-grid" id="results"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="savedDialog">
+      <div class="dialog-head">
+        <h2>저장 목록</h2>
+        <button class="icon-button" id="closeSaved" type="button" aria-label="닫기">×</button>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
